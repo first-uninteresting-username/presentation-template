@@ -10,7 +10,7 @@ COPY . .
 ENV ASTRO_TELEMETRY_DISABLED=1
 RUN pnpm build
 
-FROM nginx:1.31-alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
+FROM nginx:1.31-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
 COPY --from=build /build/dist /app
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
